@@ -21,4 +21,6 @@ public interface CommentRepository {
     boolean existsById(UUID id);
     List<Comment> findAllByPostAndParentIsNull(Post post);
     void deleteById(UUID id);
+
+    void flush();
 }

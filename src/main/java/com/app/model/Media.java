@@ -1,10 +1,9 @@
 package com.app.model;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.EqualsAndHashCode;
-
 import java.time.LocalDateTime;
 
 /*JPA entity for an uploaded post image: storage path, original file name, and
