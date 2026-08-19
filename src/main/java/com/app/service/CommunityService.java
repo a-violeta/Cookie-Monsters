@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/*CommunityAbstract implementation used by default (app.http.client.enabled=false):
+  create/find/edit/delete communities, manage membership (join/exit), and list
+  communities or their posts directly against the database.*/
+
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.http.client.enabled", havingValue = "false", matchIfMissing = true)

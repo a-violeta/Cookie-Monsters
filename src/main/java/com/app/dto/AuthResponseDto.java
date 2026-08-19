@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/*What AuthController returns after register/login: the JWT access token plus a
+nested UserDetails view of the authenticated user (no password, no internal id).*/
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// REST endpoints under /api/users: create a user account and list the communities a given user belongs to.
+
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor

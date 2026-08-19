@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+/*Single GET /filters endpoint returning the fixed list of image filters
+  (none/grayscale/sepia/invert) offered when uploading a post image.*/
 
 @RestController
 @RequestMapping("/filters")

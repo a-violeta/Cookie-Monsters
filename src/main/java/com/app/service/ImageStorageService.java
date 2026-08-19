@@ -16,6 +16,9 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
+/*Persists an uploaded image either to local disk (uploads/) or to S3, depending
+  on the app.storage.s3.enabled property, and returns the URL to store on the Media.*/
+
 @Service
 public class ImageStorageService {
 

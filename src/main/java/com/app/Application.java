@@ -7,6 +7,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestTemplate;
 import com.app.client.AuthTokenInterceptor;
 
+/*Spring Boot entry point. Also defines the RestTemplate bean (wired with
+  AuthTokenInterceptor) that the console's Http*Client classes use to talk to a
+  running REST server when app.http.client.enabled=true.*/
+
 @SpringBootApplication
 public class Application {
 

@@ -10,10 +10,10 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.Instant;
 import java.util.UUID;
 
-// why ids instead of objects:
-// circular references would break JSON serialization
-// Community has a list of Users, User has a list of Posts, Post has a Community ...
-// it would leak data: a User has a password, why let that cross the wire?
+/*Wire format for a Post: references its community/author by name/username
+  instead of nesting full objects, to avoid circular JSON (Community -> Users ->
+  Posts -> Community...) and keep sensitive fields (like User's password) off the
+  wire. Also carries the optional image upload and filter choice on creation.*/
 
 
 @Data

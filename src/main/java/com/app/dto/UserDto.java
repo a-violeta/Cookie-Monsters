@@ -7,6 +7,9 @@ import lombok.Data;
 
 import java.time.Instant;
 
+// Wire format for a User, including field-level validation used at registration
+// (username/email/password/description rules).
+
 @Data
 public class UserDto {
     private Long id;

@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.util.Date;
 
+/*Generates and validates the app's JWTs: signs a token with the app's secret
+  key, embeds the username as the subject, and checks expiry on incoming tokens.*/
+
 @Component
 public class JwtUtil {
 

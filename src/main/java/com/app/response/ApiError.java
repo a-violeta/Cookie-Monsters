@@ -6,6 +6,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/*Structured error payload nested inside a failed ApiResponse: a machine-readable
+  code, a human message, and optional field-level validation errors.*/
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

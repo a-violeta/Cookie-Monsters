@@ -16,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+// REST endpoints under /posts: list all or by subreddit, fetch/create/edit/delete a post, and vote on it.
+
 @RestController
 @RequestMapping("/posts")
 @RequiredArgsConstructor

@@ -9,6 +9,9 @@ import lombok.ToString;
 import java.time.Instant;
 import java.util.List;
 
+/*JPA entity for an app user: credentials, profile fields, their communities,
+  posts and comments, and the isDeleted flag used for soft delete.*/
+
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

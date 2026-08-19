@@ -9,6 +9,8 @@ import com.app.service.UserAbstract;
 
 import java.util.List;
 
+//Console command that lists communities, lets the user pick one by index, then prompts for the fields to update.
+
 public class EditCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

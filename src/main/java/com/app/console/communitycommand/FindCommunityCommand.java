@@ -6,6 +6,8 @@ import com.app.console.core.ConsoleReader;
 import com.app.model.Community;
 import com.app.service.CommunityAbstract;
 
+// Console command that prompts for a community name and displays it if found.
+
 public class FindCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

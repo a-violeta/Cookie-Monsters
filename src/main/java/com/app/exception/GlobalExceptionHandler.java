@@ -14,6 +14,10 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import java.time.Instant;
 import java.util.List;
 
+/*Central @RestControllerAdvice: catches the app's exception types (bad
+  input, conflicting state, duplicate resource, validation, oversized upload)
+  and turns each into the documented {success:false, error:{...}} JSON shape.*/
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

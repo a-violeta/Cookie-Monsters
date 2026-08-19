@@ -11,6 +11,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
+/*Background logging queue: logInfo()/logError() enqueue a message instantly
+  without blocking the caller, and a dedicated daemon thread drains the queue
+  and writes each entry through SLF4J/Logback (so it lands in the configured
+  log file with the correct log level).*/
+
 @Service
 public class AsyncLoggerService {
 

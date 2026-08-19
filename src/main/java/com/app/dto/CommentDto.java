@@ -8,8 +8,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-// why id instead of the whole object? check out explanation in PostDto
-
+/*Wire format for a Comment: references its post/parent by id (not by nested
+  object) to avoid circular JSON and keep sensitive fields off the wire - see
+  PostDto for the full reasoning.*/
 @Data
 public class CommentDto {
 

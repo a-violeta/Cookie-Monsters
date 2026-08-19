@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/*REST endpoints for comments: create under a post, fetch/edit/delete by id, list
+  a post's comments, and vote - each delegates to CommentAbstract and maps the
+  result through CommentMapper.*/
+
 @RestController
 @RequiredArgsConstructor
 public class CommentController {

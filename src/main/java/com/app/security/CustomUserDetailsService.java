@@ -10,6 +10,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 
+/*Spring Security's bridge to the app's own User table: loads a User by
+  username and rejects soft-deleted accounts, both at login and on every
+  subsequent authenticated request (via JwtAuthenticationFilter).*/
+
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {

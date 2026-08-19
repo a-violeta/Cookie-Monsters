@@ -14,6 +14,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/*PostAbstract implementation used by default (app.http.client.enabled=false):
+  creates/finds/edits/deletes/votes on posts directly against the database, including
+  optional image upload/filtering and soft-deleting (flag + save) rather than hard-deleting.*/
+
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.http.client.enabled", havingValue = "false", matchIfMissing = true)

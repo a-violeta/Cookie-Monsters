@@ -8,6 +8,9 @@ import lombok.ToString;
 
 import java.util.UUID;
 
+/*JPA entity recording one user's up/down vote on one post - used to compute vote
+  totals and to let a user toggle/change their own vote.*/
+
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

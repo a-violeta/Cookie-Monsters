@@ -12,6 +12,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/*CommentAbstract implementation used by default (app.http.client.enabled=false):
+  adds/finds/edits/removes/lists/votes on comments directly against the
+  database, including auto-joining the post's community and soft-deleting
+  (flag + save) rather than hard-deleting.*/
 
 @Service
 @RequiredArgsConstructor

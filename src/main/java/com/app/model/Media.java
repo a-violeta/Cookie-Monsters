@@ -7,6 +7,9 @@ import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+/*JPA entity for an uploaded post image: storage path, original file name, and
+  which filter (if any) was applied to it.*/
+
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

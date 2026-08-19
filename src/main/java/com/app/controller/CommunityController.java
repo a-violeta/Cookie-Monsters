@@ -18,6 +18,9 @@ import org.springframework.security.core.Authentication;
 import java.util.List;
 import java.util.UUID;
 
+/*REST endpoints under /subreddits: create/list/find/edit/delete a community,
+  leave a community, and list a community's posts.*/
+
 @RestController
 @RequestMapping("/subreddits")
 @RequiredArgsConstructor

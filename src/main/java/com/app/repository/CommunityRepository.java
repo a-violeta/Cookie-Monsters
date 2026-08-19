@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// Persistence contract for Community, implemented by JpaCommunityRepository.
+
 public interface CommunityRepository {
     Optional<Community> findById(UUID id);
     Optional<Community> findByName(String name);

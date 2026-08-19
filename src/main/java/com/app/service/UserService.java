@@ -12,6 +12,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
+/*UserAbstract implementation used by default (app.http.client.enabled=false):
+  registration, login/logout, profile updates, password changes, and account
+  deletion, all directly against the database.*/
+
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.http.client.enabled", havingValue = "false", matchIfMissing = true)

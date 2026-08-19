@@ -19,6 +19,10 @@ import org.springframework.web.client.RestTemplate;
 import java.util.List;
 import java.util.UUID;
 
+/*CommentAbstract implementation used when app.http.client.enabled=true: instead
+ of hitting the database directly, every comment operation (add/find/edit/
+ remove/list/vote) becomes a real HTTP call to a running REST server.*/
+
 @Service
 @RequiredArgsConstructor
 @Slf4j

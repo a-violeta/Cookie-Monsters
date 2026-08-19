@@ -11,6 +11,9 @@ import com.app.service.UserAbstract;
 
 import java.util.List;
 
+/*Console command that lets the user pick one of their communities, then prompts
+  for a post's title/content and creates it.*/
+
 public class AddPostCommand extends Command {
     private final PostAbstract postAbstract;
     private final UserAbstract userAbstract;

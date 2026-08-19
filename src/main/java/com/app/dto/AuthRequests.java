@@ -6,6 +6,9 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+/*Container for the small request-body DTOs used by AuthController: register,
+  update-profile, change-password, and delete-account requests.*/
+
 public class AuthRequests {
 
     @Data
