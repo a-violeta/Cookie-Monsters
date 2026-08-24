@@ -3,9 +3,8 @@ package com.app.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
-// this is also a DTO
-// login uses a name/email and a password, not a whole User
-// because on UserDto description is mandatory, login needs a custom DTO
+/*Request body for logging in with a username and password. Kept separate from
+  UserDto since UserDto's fields (like description) are mandatory and login doesn't need them.*/
 
 @Data
 public class LoginRequest {

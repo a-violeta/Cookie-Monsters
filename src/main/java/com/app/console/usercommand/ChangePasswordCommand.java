@@ -5,6 +5,8 @@ import com.app.console.core.ConsolePrinter;
 import com.app.console.core.ConsoleReader;
 import com.app.service.UserAbstract;
 
+// Console command that prompts for the current and new password and updates the logged-in user's credentials.
+
 public class ChangePasswordCommand extends Command {
     private final UserAbstract userAbstract;
     private final ConsoleReader consoleReader;

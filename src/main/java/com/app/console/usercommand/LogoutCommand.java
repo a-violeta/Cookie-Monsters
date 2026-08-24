@@ -4,6 +4,8 @@ import com.app.console.core.Command;
 import com.app.console.core.ConsolePrinter;
 import com.app.service.UserAbstract;
 
+// Console command for 'logout': ends the CLI session and returns to the login menu.
+
 public class LogoutCommand extends Command {
 
     private final UserAbstract userAbstract;

@@ -35,7 +35,7 @@ public class CommentGarbageCollectorService {
                 author.getComments().remove(parent);
             }
 
-            logger.logInfo("Comment with id = " + parent.getId() + " Deleted by CommentGarbageCollectorService");
+            logger.logInfo("[GARBAGE COLLECTOR] Ghost removed via Orphan Removal (ID: " + parent.getId() + ")");
 
             cleanupGhostParent(grandParent);
         }

@@ -8,6 +8,8 @@ import lombok.Data;
 import java.time.Instant;
 import java.util.UUID;
 
+// Wire format for a Community, including validation rules for its name/displayname/description.
+
 @Data
 public class CommunityDto {
     private UUID id;

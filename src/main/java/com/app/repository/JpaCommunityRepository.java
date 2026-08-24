@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;
 
-// it s named Jpa because Jpa from Spring is an abstraction for any SQL database we might need
+// it's named Jpa because Jpa from Spring is an abstraction for any SQL database we might need
 // so this is good for h2 database, postgres, whatever
 
 @Primary

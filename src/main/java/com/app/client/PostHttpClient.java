@@ -24,6 +24,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/*PostAbstract implementation used when app.http.client.enabled=true: makes HTTP
+ calls to the /posts endpoints for every post operation, instead of using
+ PostService's direct database access.*/
+
 @Service
 @RequiredArgsConstructor
 @Slf4j

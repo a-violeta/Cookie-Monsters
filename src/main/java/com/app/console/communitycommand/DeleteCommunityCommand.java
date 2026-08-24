@@ -6,6 +6,8 @@ import com.app.console.core.ConsoleReader;
 import com.app.service.CommunityAbstract;
 import com.app.service.UserAbstract;
 
+// Console command that prompts for a community name and deletes it (member-only).
+
 public class DeleteCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

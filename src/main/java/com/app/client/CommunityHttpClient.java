@@ -22,6 +22,10 @@ import org.springframework.web.client.RestTemplate;
 import java.util.List;
 import java.util.UUID;
 
+/*CommunityAbstract implementation used when app.http.client.enabled=true: makes
+ HTTP calls to the /subreddits endpoints for every community operation, mirroring
+ what CommunityService does directly against the database.*/
+
 @Service
 @RequiredArgsConstructor
 @Slf4j

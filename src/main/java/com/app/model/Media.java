@@ -4,8 +4,10 @@ import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
+
+/*JPA entity for an uploaded post image: storage path, original file name, and
+  which filter (if any) was applied to it.*/
 
 @Getter
 @Setter

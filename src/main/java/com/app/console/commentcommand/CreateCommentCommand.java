@@ -13,6 +13,8 @@ import com.app.service.UserAbstract;
 
 import java.util.List;
 import java.util.UUID;
+/*Console command that walks the user through picking one of their communities,
+ then one of its posts, prompts for text, and creates a new top-level comment.*/
 
 public class CreateCommentCommand extends Command {
 

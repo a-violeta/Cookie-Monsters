@@ -4,6 +4,8 @@ import com.app.model.User;
 import java.util.List;
 import java.util.Optional;
 
+// Persistence contract for User, implemented by JpaUserRepository.
+
 public interface UserRepository {
     Optional<User> findById(Long id);
     Optional<User> findByUsername(String username);

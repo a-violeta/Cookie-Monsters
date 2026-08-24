@@ -3,6 +3,9 @@ package com.app.console.core;
 import com.app.model.*;
 import com.app.service.*;
 
+/*Populates the app with demo users, communities, posts, and comments on startup,
+  so the console has something to browse immediately instead of starting empty.*/
+
 public class SeedData {
 
     private final UserAbstract userAbstract;

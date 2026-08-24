@@ -6,6 +6,10 @@ import com.app.model.Post;
 import java.util.List;
 import java.util.UUID;
 
+/*Interface every community operation goes through. Implemented by
+  CommunityService (direct DB access) or CommunityHttpClient (REST calls),
+  selected via the app.http.client.enabled property.*/
+
 public interface CommunityAbstract {
     void validateCommunity(String communityName, String displayName, String description);
 

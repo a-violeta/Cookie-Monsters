@@ -11,6 +11,9 @@ import com.app.service.*;
 import java.util.List;
 import java.util.UUID;
 
+/*Console command that walks the user through picking a community, a post, and
+ one of its comments, then prompts for new text and updates it.*/
+
 public class EditCommentCommand extends Command {
 
     private final CommentAbstract commentAbstract;

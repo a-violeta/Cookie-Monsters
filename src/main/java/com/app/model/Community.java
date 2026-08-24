@@ -7,6 +7,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/*JPA entity for a community ("subreddit"): its members, its posts, and helper
+  lookups (findPostById/findUserById) used by the service layer.*/
+
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

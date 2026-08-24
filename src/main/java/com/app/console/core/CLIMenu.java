@@ -7,6 +7,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+/*Spring CommandLineRunner that only runs under the 'console' profile: seeds demo
+  data, shows the pre-login menu (login/register/exit), and once authenticated
+  hands control to InputParser for the rest of the session.*/
 
 @Component
 @Profile("console")

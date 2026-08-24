@@ -12,6 +12,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/*CommentAbstract implementation used by default (app.http.client.enabled=false):
+  adds/finds/edits/removes/lists/votes on comments directly against the
+  database, including auto-joining the post's community and soft-deleting
+  (flag + save) rather than hard-deleting.*/
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +29,7 @@ public class CommentService implements CommentAbstract {
     private final CommunityService communityService;
     private final AsyncLoggerService logger;
     private final CommentGarbageCollectorService garbageCollectorService;
+    private final ProfanityFilterService profanityFilterService;
 
 
     public void validateComment(String text) {
@@ -74,7 +79,7 @@ public class CommentService implements CommentAbstract {
         }
 
         Comment newComment = new Comment();
-        newComment.setContent(text);
+        newComment.setContent(profanityFilterService.censor(text));
         newComment.setAuthor(author);
         newComment.setPost(post);
         newComment.setUpdatedAt(Instant.now());
@@ -183,7 +188,7 @@ public class CommentService implements CommentAbstract {
             throw new IllegalArgumentException("You are not the author of this post");
         }
 
-        comment.setContent(newText);
+        comment.setContent(profanityFilterService.censor(newText));
         comment.setUpdatedAt(Instant.now());
         commentRepository.save(comment);
 
@@ -324,4 +329,3 @@ public class CommentService implements CommentAbstract {
         return comment;
     }
 }
-

@@ -2,6 +2,10 @@ package com.app.service;
 
 import com.app.model.User;
 
+/*Interface every user/auth operation goes through. Implemented by UserService
+  (direct DB access) or UserHttpClient (REST calls), selected via the
+  app.http.client.enabled property.*/
+
 public interface UserAbstract {
     User createUser(String username, String email, String password, String description);
     User createUser(String username, String email, String password);

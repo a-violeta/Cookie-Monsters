@@ -10,6 +10,9 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
+/*Sends an uploaded post image to the external image-filtering microservice and
+  returns the filtered result as a MultipartFile ready to be stored.*/
+
 @Service
 public class ImageFilteringService {
 

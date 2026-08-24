@@ -14,6 +14,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/*PostAbstract implementation used by default (app.http.client.enabled=false):
+  creates/finds/edits/deletes/votes on posts directly against the database, including
+  optional image upload/filtering and soft-deleting (flag + save) rather than hard-deleting.*/
+
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "app.http.client.enabled", havingValue = "false", matchIfMissing = true)
@@ -26,6 +30,7 @@ public class PostService implements PostAbstract {
     private final ImageStorageService imageStorageService;
     private final CommunityService communityService;
     private final ImageFilteringService imageFilteringService;
+    private final ProfanityFilterService profanityFilterService;
 
     public void validatePostImage(MultipartFile image) {
         // size validation (max 5 MB)
@@ -63,8 +68,8 @@ public class PostService implements PostAbstract {
 
         post.setSubreddit(subreddit);
         post.setAuthor(requester);
-        post.setTitle(title);
-        post.setContent(content);
+        post.setTitle(profanityFilterService.censor(title));
+        post.setContent(profanityFilterService.censor(content));
         post.setCreatedAt(Instant.now());
         post.setUpdatedAt(Instant.now());
         post.setCommentList(new ArrayList<>());
@@ -180,11 +185,11 @@ public class PostService implements PostAbstract {
         }
 
         if (newTitle != null) {
-            post.setTitle(newTitle);
+            post.setTitle(profanityFilterService.censor(newTitle));
         }
 
         if (newContent != null) {
-            post.setContent(newContent);
+            post.setContent(profanityFilterService.censor(newContent));
         }
 
         post.setUpdatedAt(Instant.now());
