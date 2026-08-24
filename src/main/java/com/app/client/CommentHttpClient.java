@@ -43,12 +43,12 @@ public class CommentHttpClient implements CommentAbstract {
     @Override
     public Comment addComment(String text, UUID postId, UUID parentId, String requesterUsername) {
         validateComment(text);
-        String url = clientConfig.getBaseUrl() + "/api/comments";
+        // matches CommentController: POST /posts/{postId}/comments - postId is a path
+        // variable there, not a body field, and author is derived from the JWT, not sent
+        String url = clientConfig.getBaseUrl() + "/posts/" + postId + "/comments";
 
         CommentDto request = new CommentDto();
         request.setContent(text);
-        request.setAuthor(requesterUsername);
-        request.setPostId(postId);
         request.setParentId(parentId);
 
         try {
@@ -62,7 +62,8 @@ public class CommentHttpClient implements CommentAbstract {
 
     @Override
     public Comment findCommentById(UUID commentId, String requesterUsername) {
-        String url = clientConfig.getBaseUrl() + "/api/comments/" + commentId;
+        // matches CommentController: GET /comments/{id}
+        String url = clientConfig.getBaseUrl() + "/comments/" + commentId;
         try {
             return toComment(restTemplate.getForObject(url, CommentDto.class));
         } catch (HttpClientErrorException.NotFound e) {
@@ -75,7 +76,8 @@ public class CommentHttpClient implements CommentAbstract {
     @Override
     public Comment editComment(UUID commentId, String newText, String requesterUsername) {
 
-        String url = clientConfig.getBaseUrl() + "/api/comments/" + commentId;
+        // matches CommentController: PUT /comments/{id}
+        String url = clientConfig.getBaseUrl() + "/comments/" + commentId;
 
         CommentDto request = new CommentDto();
         request.setContent(newText);
@@ -96,7 +98,10 @@ public class CommentHttpClient implements CommentAbstract {
 
     @Override
     public void removeComment(UUID commentId, String requesterUsername) {
-        String url = clientConfig.getBaseUrl() + "/api/comments/" + commentId;
+        // matches CommentController: DELETE /comments/{id}
+        // (this kept getting reverted to "/api/comments/{id}", which doesn't exist on
+        // the server, so every console delete 404'd)
+        String url = clientConfig.getBaseUrl() + "/comments/" + commentId;
         try {
             restTemplate.delete(url);
         } catch (HttpClientErrorException | HttpServerErrorException e) {
@@ -106,7 +111,8 @@ public class CommentHttpClient implements CommentAbstract {
 
     @Override
     public List<Comment> listCommentByPostId(UUID postId, String requesterUsername) {
-        String url = clientConfig.getBaseUrl() + "/api/comments/post/" + postId;
+        // matches CommentController: GET /posts/{id}/comments
+        String url = clientConfig.getBaseUrl() + "/posts/" + postId + "/comments";
         try {
             ResponseEntity<List<CommentDto>> response = restTemplate.exchange(
                     url, HttpMethod.GET, null, new ParameterizedTypeReference<>() {

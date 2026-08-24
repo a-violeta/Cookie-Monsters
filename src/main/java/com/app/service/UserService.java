@@ -23,10 +23,18 @@ public class UserService implements UserAbstract {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ProfanityFilterService profanityFilterService;
 
     @Override
     @Transactional
     public User createUser(String username, String email, String password, String description) {
+        // Usernames are identifiers (used for login, @-mentions, uniqueness) so they can't be
+        // silently censored - asterisks would break the format and could collide with other
+        // censored usernames. Reject profane usernames outright instead.
+        if (profanityFilterService.containsProfanity(username)) {
+            throw new IllegalArgumentException("Username contains inappropriate language");
+        }
+
         // one query instead of two separate exists checks - findByUsernameOrEmail was
         // already defined but unused; this halves the DB round-trips on every registration
         userRepository.findByUsernameOrEmail(username, email).ifPresent(existing -> {
@@ -36,7 +44,8 @@ public class UserService implements UserAbstract {
             throw new DuplicateResourceException("Email is already taken");
         });
 
-        User user = new User(username, email, passwordEncoder.encode(password), description);
+        String cleanDescription = profanityFilterService.censor(description);
+        User user = new User(username, email, passwordEncoder.encode(password), cleanDescription);
         return userRepository.save(user);
     }
 
@@ -71,7 +80,7 @@ public class UserService implements UserAbstract {
     public User updateProfile(String username, String displayName, String avatarUrl) {
         User user = findByUsername(username);
         if (displayName != null) {
-            user.setDisplayName(displayName);
+            user.setDisplayName(profanityFilterService.censor(displayName));
         }
         if (avatarUrl != null) {
             user.setAvatarUrl(avatarUrl);

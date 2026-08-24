@@ -29,6 +29,7 @@ public class CommentService implements CommentAbstract {
     private final CommunityService communityService;
     private final AsyncLoggerService logger;
     private final CommentGarbageCollectorService garbageCollectorService;
+    private final ProfanityFilterService profanityFilterService;
 
 
     public void validateComment(String text) {
@@ -78,7 +79,7 @@ public class CommentService implements CommentAbstract {
         }
 
         Comment newComment = new Comment();
-        newComment.setContent(text);
+        newComment.setContent(profanityFilterService.censor(text));
         newComment.setAuthor(author);
         newComment.setPost(post);
         newComment.setUpdatedAt(Instant.now());
@@ -187,7 +188,7 @@ public class CommentService implements CommentAbstract {
             throw new IllegalArgumentException("You are not the author of this post");
         }
 
-        comment.setContent(newText);
+        comment.setContent(profanityFilterService.censor(newText));
         comment.setUpdatedAt(Instant.now());
         commentRepository.save(comment);
 
@@ -328,4 +329,3 @@ public class CommentService implements CommentAbstract {
         return comment;
     }
 }
-

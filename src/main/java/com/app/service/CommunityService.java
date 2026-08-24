@@ -28,6 +28,7 @@ public class CommunityService implements CommunityAbstract {
     private final CommunityRepository communityRepository;
     private final UserRepository userRepository;
     private final UserService userService;
+    private final ProfanityFilterService profanityFilterService;
 
     @Override
     public void validateCommunity(String name, String displayName, String description) {
@@ -53,6 +54,12 @@ public class CommunityService implements CommunityAbstract {
 
         if (description.length() > 500) {
             throw new IllegalArgumentException("Description is too long");
+        }
+
+        // Names are identifiers (URLs, @-mentions, uniqueness) so they can't be censored with
+        // asterisks without breaking the format above - reject instead of censoring.
+        if (profanityFilterService.containsProfanity(name)) {
+            throw new IllegalArgumentException("Community name contains inappropriate language");
         }
     }
 
@@ -96,10 +103,10 @@ public class CommunityService implements CommunityAbstract {
         }
 
         if (displayName != null) {
-            community.setDisplayName(displayName);
+            community.setDisplayName(profanityFilterService.censor(displayName));
         }
         if (description != null) {
-            community.setDescription(description);
+            community.setDescription(profanityFilterService.censor(description));
         }
         if (iconUrl != null) {
             community.setIconUrl(iconUrl);
@@ -198,8 +205,8 @@ public class CommunityService implements CommunityAbstract {
 
         Community community = new Community();
         community.setName(communityName);
-        community.setDisplayName(displayName);
-        community.setDescription(description);
+        community.setDisplayName(profanityFilterService.censor(displayName));
+        community.setDescription(profanityFilterService.censor(description));
         community.setIconUrl(iconUrl);
 
         List<User> communityMembers = new ArrayList<>();
