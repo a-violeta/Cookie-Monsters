@@ -10,6 +10,9 @@ import com.app.service.UserAbstract;
 import java.util.List;
 import java.util.UUID;
 
+/*Console command that lets the user pick one of their communities and one of
+  its posts, then prompts for new title/content and updates it.*/
+
 public class EditPostCommand extends Command {
     private final PostAbstract postAbstract;
     private final ConsoleReader consoleReader;

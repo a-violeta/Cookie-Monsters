@@ -13,6 +13,9 @@ import com.app.service.UserAbstract;
 import java.util.List;
 import java.util.UUID;
 
+/*Console command that walks the user through picking a community, a post, and
+ one of its comments, then soft-deletes that comment.*/
+
 public class DeleteCommentCommand extends Command {
 
     private final CommentAbstract commentAbstract;

@@ -10,6 +10,9 @@ import com.app.service.UserAbstract;
 import java.util.List;
 import java.util.UUID;
 
+/*Console command that lists communities, lets the user pick one by index, and
+  removes the logged-in user from its member list.*/
+
 public class ExitCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

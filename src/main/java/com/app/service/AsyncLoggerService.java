@@ -2,6 +2,8 @@ package com.app.service;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -9,10 +11,19 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
+/*Background logging queue: logInfo()/logError() enqueue a message instantly
+  without blocking the caller, and a dedicated daemon thread drains the queue
+  and writes each entry through SLF4J/Logback (so it lands in the configured
+  log file with the correct log level).*/
+
 @Service
 public class AsyncLoggerService {
 
-    private final BlockingQueue<String> logQueue = new LinkedBlockingQueue<>();
+    private static final Logger logger = LoggerFactory.getLogger(AsyncLoggerService.class);
+
+    private record LogEntry(String message, boolean isError) {}
+
+    private final BlockingQueue<LogEntry> logQueue = new LinkedBlockingQueue<>();
 
     private volatile boolean isRunning = true;
 
@@ -25,8 +36,8 @@ public class AsyncLoggerService {
             while (isRunning || !logQueue.isEmpty()) {
                 try {
                     // take() will pause (block) the logger thread efficiently if the queue is empty
-                    String message = logQueue.take();
-                    writeLog(message);
+                    LogEntry entry = logQueue.take();
+                    writeLog(entry);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
@@ -44,17 +55,28 @@ public class AsyncLoggerService {
         String formattedMessage = String.format("[%s] INFO: %s", timestamp, message);
 
         // offer() inserts the element into the queue instantly without blocking the main thread
-        logQueue.offer(formattedMessage);
+        logQueue.offer(new LogEntry(formattedMessage, false));
     }
 
     public void logError(String message) {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         String formattedMessage = String.format("[%s] ERROR: %s", timestamp, message);
-        logQueue.offer(formattedMessage);
+        logQueue.offer(new LogEntry(formattedMessage, true));
     }
 
-    private void writeLog(String message) {
-        System.out.println(message);
+    private void writeLog(LogEntry entry) {
+        String output = entry.message() + " | (Handled by " + Thread.currentThread().getName() + ")";
+
+        // routes through SLF4J/Logback so this actually respects application.yml's
+        // logging.file.name config (logs/cookie-monsters.log) - System.out.println
+        // never wrote to that file regardless of what logging.* was configured to.
+        // uses the real log level so ERROR entries are filterable as ERROR,
+        // not just INFO lines that happen to contain the word "ERROR".
+        if (entry.isError()) {
+            logger.error(output);
+        } else {
+            logger.info(output);
+        }
     }
 
     @PreDestroy

@@ -15,6 +15,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/*Spring Security configuration: disables CSRF (stateless JWT API), wires the
+ JSON error handlers and JwtAuthenticationFilter, and declares which endpoints
+  are public vs require authentication.*/
+
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor

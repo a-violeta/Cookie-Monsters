@@ -10,6 +10,8 @@ import com.app.service.PostAbstract;
 
 import java.util.List;
 
+// Console command that lets the user pick a community by index and prints every post inside it.
+
 public class ListPostsCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

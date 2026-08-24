@@ -22,6 +22,10 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/*Builds the map of command-name -> Command instance (named commands like
+  'add-post' and numbered menu shortcuts like '10'), tokenizes each line of
+  console input, and dispatches it to the matching command until logout.*/
+
 public class InputParser {
 
     private final UserAbstract userAbstract;

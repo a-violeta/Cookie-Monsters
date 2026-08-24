@@ -5,6 +5,9 @@ import com.app.model.Community;
 import com.app.model.Post;
 import com.app.model.User;
 
+/*All of the console's ANSI-colored output lives here: banners, menus, success/
+  error messages, and formatted views of Post/Comment/Community/User.*/
+
 public class ConsolePrinter {
 
     // ANSI color codes

@@ -14,6 +14,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/*Runs once per request: reads the 'Authorization: Bearer <jwt>' header (if
+  present), validates it, and - if valid - authenticates the request in Spring
+  Security's context so downstream code sees a logged-in user.*/
+
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

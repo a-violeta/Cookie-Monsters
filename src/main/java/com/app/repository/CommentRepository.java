@@ -7,6 +7,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/*Persistence contract for Comment, implemented by JpaCommentRepository. Kept as
+  its own interface (rather than using JpaRepository directly everywhere) so the
+  service layer only depends on the operations it actually needs.*/
+
 @Repository
 public interface CommentRepository {
     Optional<Comment> findById(UUID id);

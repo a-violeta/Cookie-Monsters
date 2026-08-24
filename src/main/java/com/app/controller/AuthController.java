@@ -15,6 +15,10 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+/*REST endpoints under /auth: register, login, read/update the current profile,
+  change password, and delete the account - all driven by the authenticated JWT
+  rather than a path variable.*/
+
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor

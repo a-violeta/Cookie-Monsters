@@ -18,6 +18,10 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
+/*UserAbstract implementation used when app.http.client.enabled=true: handles
+ login/register/profile/logout via the /auth and /api/users endpoints, and
+ caches the logged-in user + JWT locally for the console session.*/
+
 @Service
 @RequiredArgsConstructor
 @Slf4j

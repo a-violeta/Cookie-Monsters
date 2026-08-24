@@ -8,6 +8,9 @@ import com.app.service.UserAbstract;
 
 import java.util.List;
 
+/*Console command that prints every post across every community - used for the
+  'posts-feed' command and as the post-login landing view.*/
+
 public class PostsFeedCommand extends Command {
 
     private final PostAbstract postAbstract;

@@ -10,7 +10,10 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-// Always registered so Application.java's bean wiring stays simple.
+/*RestTemplate interceptor that stamps every outgoing HTTP request with Authorization:
+Bearer <token>' from AuthTokenHolder, keeping the console authenticated after login.
+Always registered so Application.java's bean wiring stays simple.*/
+
 @Component
 @RequiredArgsConstructor
 public class AuthTokenInterceptor implements ClientHttpRequestInterceptor {

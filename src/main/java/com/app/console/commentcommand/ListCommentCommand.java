@@ -11,6 +11,9 @@ import com.app.service.*;
 import java.util.List;
 import java.util.UUID;
 
+/*Console command that walks the user through picking a community and a post,
+ then prints that post followed by all of its comments.*/
+
 public class ListCommentCommand extends Command {
 
     private final CommentAbstract commentAbstract;

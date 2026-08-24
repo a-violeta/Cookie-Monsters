@@ -7,6 +7,8 @@ import com.app.model.Community;
 import com.app.service.CommunityAbstract;
 import com.app.service.UserAbstract;
 
+//Console command that prompts for a community's name/display name/description and creates it.
+
 public class CreateCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

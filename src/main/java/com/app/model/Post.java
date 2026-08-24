@@ -7,6 +7,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/*JPA entity for a post: its community, author, title/content, vote counts,
+  optional attached Media, its comments, and the isDeleted flag used for soft delete.*/
+
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)

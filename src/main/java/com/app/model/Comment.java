@@ -3,10 +3,12 @@ package com.app.model;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.EqualsAndHashCode;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+
+/*JPA entity for a comment: content, author, parent post, optional parent
+  comment (for replies), vote counts, and the isDeleted flag used for soft delete.*/
 
 @Getter
 @Setter

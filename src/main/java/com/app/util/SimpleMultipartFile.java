@@ -4,6 +4,10 @@ import jakarta.annotation.Nonnull;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.*;
 
+/*In-memory MultipartFile implementation used to wrap bytes returned by the
+  image-filtering microservice, so the filtered image can be handled exactly
+  like a normally-uploaded file (e.g. by ImageStorageService).*/
+
 public class SimpleMultipartFile implements MultipartFile {
 
     private final byte[] content;

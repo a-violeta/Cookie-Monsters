@@ -7,6 +7,8 @@ import com.app.service.CommunityAbstract;
 
 import java.util.List;
 
+// Console command for 'list-communities': prints every community that exists.
+
 public class ListCommunityCommand extends Command {
 
     private final CommunityAbstract communityAbstract;

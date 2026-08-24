@@ -3,6 +3,9 @@ package com.app.console.core;
 import java.io.Console;
 import java.util.Scanner;
 
+/*Thin wrapper around System.in/Scanner for reading a line of console input, with
+  a readSecret() variant that hides password input when a real terminal is available.*/
+
 public class ConsoleReader {
 
     private final Scanner scanner;
